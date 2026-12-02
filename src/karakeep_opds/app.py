@@ -47,8 +47,9 @@ def require_basic_auth(
         raise HTTPException(status_code=401, detail="Unauthorized")
 
 
+@app.get("/health")
 @app.get("/healthz")
-async def healthz() -> dict[str, str]:
+async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 

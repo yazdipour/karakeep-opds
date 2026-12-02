@@ -20,6 +20,14 @@ def test_client(settings):
 AUTH = ("reader", "password123")
 
 
+@pytest.mark.parametrize("path", ["/health", "/healthz"])
+def test_health_endpoint_returns_ok_without_auth(test_client: TestClient, path: str) -> None:
+    response = test_client.get(path)
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 def test_missing_basic_auth_returns_401(test_client: TestClient) -> None:
     response = test_client.get("/opds")
 

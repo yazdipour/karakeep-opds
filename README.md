@@ -12,6 +12,7 @@ bookmarks as OPDS feeds for OPDS-capable readers.
 - Recent bookmarks and search feeds
 - Supports Karakeep `link` and `text` bookmarks
 - Generates minimal EPUB files for OPDS acquisition links
+- Unauthenticated health check at `/health` (alias: `/healthz`)
 
 ## Quick Setup
 
@@ -50,6 +51,13 @@ Use these URLs in your OPDS reader:
 - OPDS 1.2 recent: `https://opds.example.com/opds/recent`
 - OPDS 1.2 search: `https://opds.example.com/opds/search?q=query`
 - OPDS 2 catalog: `https://opds.example.com/opds2`
+
+### Health check
+
+`GET /health` returns `{"status": "ok"}` with HTTP 200. It requires no
+authentication and does not call Karakeep, so it is safe to use as a
+liveness/readiness probe. `/healthz` is kept as an alias for backwards
+compatibility.
 
 <details>
 <summary>Run locally</summary>
